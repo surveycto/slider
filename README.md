@@ -1,56 +1,38 @@
 # Slider
-![Preview - two sliders on one screen](/extras/slider.jpg)
+
+![Preview](/extras/preview.png)
 
 # Description
-Allows for a continuous slider with no markers along the way (for more subjective ratings)
+
+A slider for *integer* and *decimal* fields.
+
+This plug-in is now the same as [Slider with labels](https://github.com/surveycto/slider-label), published here under its original name so that forms using `custom-slider` keep working. For new forms, use `custom-slider-label`.
 
 [![Download now](extras/download-button.png)](https://github.com/surveycto/slider/raw/master/slider.fieldplugin.zip)
 
-# Features
+# Data format
 
-* Display a slider with no markers
-* Allow for varying step size
-* Allow for displaying the value
+This field plug-in requires the `integer` or `decimal` field type.
 
-# Data Format
-
-The field value will be the last value indicated on the slider. This will be an integer for an [integer field](https://docs.surveycto.com/02-designing-forms/01-core-concepts/03f.field-types-integer.html) or a decimal for a [decimal field](https://docs.surveycto.com/02-designing-forms/01-core-concepts/03g.field-types-decimal.html). 
-
-# Default SurveyCTO feature support
-
-Feature / Property |	Support
------------------- |  ---------
-Supported field type(s) |	integer, decimal
-Default values	| Yes
-Constraint message	| Uses default behavior
-Required message | Uses default behavior
-Read only	| Yes (shows the current value, if present)
-media:image	| Yes
-media:audio	| Yes
-media:video	| Yes
+The field value is the last value chosen on the slider. Nothing is stored until the respondent touches the slider.
 
 # How to use
 
-1. Download the test form [extras/sample-form](https://github.com/surveycto/slider/raw/master/extras/sample-form/Sample%20form%20-%20slider%20field%20plug-in.xlsx) from this repo and upload it to your SurveyCTO server.
-1. Download the [slider.fieldplugin.zip](https://github.com/surveycto/slider/raw/master/slider.fieldplugin.zip) file from this repo, and attach it to the test form on your SurveyCTO server.
-1. Make sure to provide the correct parameters (see below).
+Set the field's *appearance* to `custom-slider(...)` with the parameters you need, and attach [slider.fieldplugin.zip](https://github.com/surveycto/slider/raw/master/slider.fieldplugin.zip) to the form.
 
-# Parameters
-The plugin can take upto 4 parameters.
-1. min - The lowest value in the range of permitted values
-2. max - The greatest value in the range of permitted values
-3. step (optional) - The step attribute is a number that specifies the granularity that the value must adhere to. The default is 1 for integer and 0.1 for decimals
-4. display_value (optional) - Set to `yes` to display the current value of the slider below the slider. Default is not to show the value. 
+    custom-slider(min=0, max=100)
+    custom-slider(min=0, max=150, step=5, display_value=yes)
 
-Example usage is as follows:  
+The parameters, the sample form and the rest of the documentation are in the [Slider with labels README](https://github.com/surveycto/slider-label#readme).
 
-`custom-slider(min="0", max="150", step=5)`  
-`custom-slider(min="0", max="1", step=0.01)`  
-`custom-slider(min="0", max="100", step=1, display_value='yes')`
+If you are updating a form from an earlier version of this plug-in, see [Updating a form from an earlier version](https://github.com/surveycto/slider-label/blob/master/extras/other-docs/advanced-usage.md#updating-a-form-from-an-earlier-version).
 
-# More Resources
-### Sample Form
- You can find a form definition in this repo here: [extras/sample_form](https://github.com/surveycto/slider/raw/master/extras/sample-form/Sample%20form%20-%20slider%20field%20plug-in.xlsx). This form will help you create a sample form to test the functionality of the plugin.
+# More resources
 
-### Developer documentation
-More instructions for developing and using field plug-ins can be found here: https://github.com/surveycto/Field-plug-in-resources
+* **Developer documentation**  
+Instructions and resources for developing your own field plug-ins.  
+[https://github.com/surveycto/Field-plug-in-resources](https://github.com/surveycto/Field-plug-in-resources)
+
+* **User documentation**  
+How to get started using field plug-ins in your SurveyCTO form.  
+[https://docs.surveycto.com/02-designing-forms/03-advanced-topics/06.using-field-plug-ins.html](https://docs.surveycto.com/02-designing-forms/03-advanced-topics/06.using-field-plug-ins.html)
